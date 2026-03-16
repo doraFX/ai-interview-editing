@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Interview Editing"
+  short_description: "Turn interview footage into script + edit-ready timeline JSON."
+  default_prompt: "Use $ai-interview-editing to produce a full interview edit plan with timestamps, B-roll, audio cues, and strict timeline JSON."

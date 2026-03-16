@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InterviewEditPlan",
+  "type": "object",
+  "required": [
+    "project",
+    "timeline",
+    "tracks",
+    "segments",
+    "placeholders",
+    "audio"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "fps", "aspect_ratio", "target_duration_sec"],
+      "properties": {
+        "name": { "type": "string" },
+        "fps": { "type": "number" },
+        "aspect_ratio": { "type": "string" },
+        "target_duration_sec": { "type": "number" },
+        "language": { "type": "string" }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["start_tc", "end_tc"],
+      "properties": {
+        "start_tc": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+        },
+        "end_tc": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+        }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "required": [
+        "video_main",
+        "video_broll",
+        "audio_dialogue",
+        "audio_sfx",
+        "audio_music"
+      ],
+      "properties": {
+        "video_main": { "type": "integer", "minimum": 1 },
+        "video_broll": { "type": "integer", "minimum": 1 },
+        "audio_dialogue": { "type": "integer", "minimum": 1 },
+        "audio_sfx": { "type": "integer", "minimum": 1 },
+        "audio_music": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "timeline_in",
+          "timeline_out",
+          "type",
+          "source",
+          "subtitle",
+          "video_instruction"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "timeline_in": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "timeline_out": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["interview", "broll", "placeholder", "transition"]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "clip_id",
+              "source_tc_in",
+              "source_tc_out",
+              "source_frame_in",
+              "source_frame_out"
+            ],
+            "properties": {
+              "clip_id": { "type": "string" },
+              "source_tc_in": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+              },
+              "source_tc_out": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+              },
+              "source_frame_in": { "type": "integer", "minimum": 0 },
+              "source_frame_out": { "type": "integer", "minimum": 0 },
+              "frame_accuracy": {
+                "type": "string",
+                "enum": ["exact", "estimated"]
+              },
+              "exact_quote": { "type": "string" }
+            }
+          },
+          "subtitle": {
+            "type": "object",
+            "required": ["text", "style"],
+            "properties": {
+              "text": { "type": "string" },
+              "style": { "type": "string" }
+            }
+          },
+          "video_instruction": {
+            "type": "object",
+            "required": ["track", "action"],
+            "properties": {
+              "track": { "type": "integer", "minimum": 1 },
+              "action": { "type": "string" },
+              "transition": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "timeline_in", "timeline_out"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["intro", "outro", "title", "lower_third", "cta"]
+          },
+          "timeline_in": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "timeline_out": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["sfx", "music"],
+      "properties": {
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "timeline_tc", "track"],
+            "properties": {
+              "name": { "type": "string" },
+              "timeline_tc": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+              },
+              "track": { "type": "integer", "minimum": 1 },
+              "align_rule": { "type": "string" }
+            }
+          }
+        },
+        "music": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "segment_id",
+              "style",
+              "track",
+              "fade_in_sec",
+              "fade_out_sec"
+            ],
+            "properties": {
+              "segment_id": { "type": "string" },
+              "style": { "type": "string" },
+              "track": { "type": "integer", "minimum": 1 },
+              "fade_in_sec": { "type": "number", "minimum": 2, "maximum": 5 },
+              "fade_out_sec": { "type": "number", "minimum": 2, "maximum": 5 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
